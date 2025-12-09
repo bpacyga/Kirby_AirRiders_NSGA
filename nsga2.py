@@ -16,36 +16,29 @@ class Individual:
     """
 
     def __init__(self, rider_index: int, machine_index: int):
-        self.genes = [rider_index, machine_index]
         self.combo = create_combo(rider_index, machine_index)
 
         # NSGA-II attributes
         self.rank = None                    # Pareto rank (lower is better)
         self.crowding_distance = 0.0        # Crowding distance for diversity
         self.domination_count = 0           # Number of solutions that dominate this one
-        self.dominated_solutions = []        # Solutions this one dominates
+        self.dominated_solutions = []       # Solutions this one dominates
 
     @property
     def rider_index(self):
-        return self.genes[0]
+        return self.combo.rider_index
 
     @rider_index.setter
     def rider_index(self, value):
-        self.genes[0] = value
-        self._update_combo()
+        self.combo = create_combo(value, self.combo.machine_index);
 
     @property
     def machine_index(self):
-        return self.genes[1]
+        return self.combo.machine_index
 
     @machine_index.setter
     def machine_index(self, value):
-        self.genes[1] = value
-        self._update_combo()
-
-    def _update_combo(self):
-        """Update combo when genes change"""
-        self.combo = create_combo(self.genes[0], self.genes[1])
+        self.combo = create_combo(self.combo.rider_index, value);
 
     def get_objectives(self) -> Tuple[float, float]:
         """Return objectives: (top_speed, boost) - both to maximize"""

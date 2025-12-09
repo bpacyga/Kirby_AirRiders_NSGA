@@ -66,8 +66,7 @@ def main():
     for i, ind in enumerate(unique_front, 1):
         combo = ind.combo
         top_speed, boost = ind.get_objectives()
-        print(f"{i:<6}{combo.rider.name:<16}{combo.machine.name:<18}"
-              f"{top_speed:<12.1f}{boost:<10.1f}")
+        print(f"{i:<6}{combo.name:<34}{top_speed:<12.1f}{boost:<10.1f}")
 
     print("\n" + "=" * 60)
     print("BEST FOR EACH OBJECTIVE")
