@@ -13,8 +13,10 @@ The genetic algorithm uses:
 """
 
 from nsga2 import NSGA2
-from combo import get_total_combinations
-
+from combo import get_total_combinations, Combo
+from machines import get_machine, MACHINES
+from riders import get_rider, RIDERS
+import matplotlib.pyplot as plt
 
 def main():
     print("=" * 60)
@@ -91,6 +93,38 @@ def main():
                 (1 - (x.get_objectives()[1] - min(boosts)) / (max(boosts) - min(boosts))) ** 2
             ))
         print(f"Most Balanced: {best_balanced.combo}")
+
+    front_x = []
+    front_y = []
+    for i in range(len(unique_front)):
+        front_x.append(unique_front[i].get_objectives()[0])
+        front_y.append(unique_front[i].get_objectives()[1])
+
+    combo_list = []
+    for i in range(len(RIDERS)):
+        for j in range(len(MACHINES)):
+            isPresent = False
+            for ind in unique_front:
+                if ind.combo.rider_index == i and ind.combo.machine_index == j:
+                    isPresent = True
+            if isPresent == False:
+                combo_list.append(Combo(RIDERS[i], MACHINES[j], i, j))
+
+    all_x = []
+    all_y = []
+    for i in range(len(combo_list)):
+        all_x.append(combo_list[i].top_speed)
+        all_y.append(combo_list[i].boost)
+
+    plt.plot(all_x, all_y, ".", color="lightgray")
+    plt.plot(front_x, front_y, "o", color="red", label="Pareto Front")
+    plt.plot(front_x, front_y, "-", color="red")
+    plt.xlabel("Top Speed")
+    plt.ylabel("Boost")
+    plt.title("Pareto Front found by NSGA-II")
+    plt.legend()
+    plt.show()
+    plt.plot()
 
     return pareto_front
 
